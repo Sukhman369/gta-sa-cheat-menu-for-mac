@@ -24,11 +24,11 @@ local cheats = {
   { group = "world",    tag = "TIME",     label = "Fast Clock",      code = "ysohnul" },
 }
 
--- Reliable game-friendly typing using hs.eventtap.keyStroke (3rd arg is hold time in microseconds).
--- Queues cheats so clicking two back-to-back never scrambles the letters.
-local KEY_HOLD_US  = 25000   -- 25ms key hold (so games catch every frame)
-local KEY_GAP_SEC  = 0.055   -- 55ms pause between letters
-local START_DELAY  = 0.30    -- wait after hiding menu before typing starts
+-- Fast, reliable game-friendly typing using hs.eventtap.keyStroke (hold time in microseconds).
+-- Finishes short codes in ~0.2s so pressing WASD right after clicking rarely interrupts the cheat buffer.
+local KEY_HOLD_US  = 8000    -- 8ms key hold (enough for games to poll without feeling sluggish)
+local KEY_GAP_SEC  = 0.018   -- 18ms pause between letters
+local START_DELAY  = 0.12    -- nonactivating menu never steals focus, so minimal wait needed
 
 local cheatQueue = {}
 local isTyping = false
